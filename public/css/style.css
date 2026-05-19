@@ -10,7 +10,7 @@ body {
     color: #111827;
 }
 
-/* HEADER */
+/* ================= HEADER ================= */
 
 header {
     position: fixed;
@@ -51,7 +51,7 @@ nav a:hover {
     color: #3b82f6;
 }
 
-/* BUTTON */
+/* ================= BUTTON ================= */
 
 button {
 
@@ -80,13 +80,13 @@ button:hover {
     background: #1d4ed8;
 }
 
-/* PAGE */
+/* ================= PAGE ================= */
 
 .properties-page {
 
     padding: 150px 60px 80px;
 
-    max-width: 1600px;
+    max-width: 1700px;
 
     margin: auto;
 }
@@ -100,57 +100,57 @@ button:hover {
     margin-bottom: 60px;
 }
 
-/* SEARCH */
+/* ================= SEARCH ================= */
 
 .search-form {
 
+    width: 100%;
+
     display: flex;
 
-    justify-content: center;
+    justify-content: center !important;
 
     align-items: center;
 
     gap: 20px;
 
     margin-bottom: 70px;
-
-    flex-wrap: wrap;
 }
 
 .search-input {
 
-    width: 550px;
+    width: 550px !important;
 
-    height: 55px;
+    height: 60px !important;
 
-    padding: 0 20px;
+    padding: 0 20px !important;
 
-    border: 2px solid #d1d5db;
+    border: 2px solid #d1d5db !important;
 
-    border-radius: 10px;
+    border-radius: 12px !important;
 
-    font-size: 1rem;
+    font-size: 1rem !important;
 
-    outline: none;
+    outline: none !important;
 
-    background: white;
+    background: white !important;
 }
 
 .search-input:focus {
 
-    border-color: #2563eb;
+    border-color: #2563eb !important;
 
     box-shadow: 0 0 10px rgba(37,99,235,0.2);
 }
 
-/* CARDS */
+/* ================= CARDS ================= */
 
 .cards {
 
     display: grid;
 
     grid-template-columns:
-        repeat(auto-fit, minmax(380px, 1fr));
+        repeat(auto-fit, minmax(500px, 1fr));
 
     gap: 40px;
 }
@@ -177,14 +177,14 @@ button:hover {
 
     width: 100%;
 
-    height: 260px;
+    height: 320px;
 
     object-fit: cover;
 }
 
 .card-content {
 
-    padding: 25px;
+    padding: 30px;
 }
 
 .card-content h3 {
@@ -221,7 +221,7 @@ button:hover {
     margin-top: 20px;
 }
 
-/* BUTTONS CARD */
+/* ================= CARD BUTTONS ================= */
 
 .card-buttons {
 
@@ -247,7 +247,7 @@ button:hover {
     background: #b91c1c;
 }
 
-/* EMPTY */
+/* ================= EMPTY ================= */
 
 .empty-results {
 
@@ -270,7 +270,7 @@ button:hover {
     font-size: 1.2rem;
 }
 
-/* RESPONSIVE */
+/* ================= RESPONSIVE ================= */
 
 @media(max-width: 768px) {
 
@@ -296,9 +296,14 @@ button:hover {
         font-size: 2.5rem;
     }
 
+    .search-form {
+
+        flex-direction: column;
+    }
+
     .search-input {
 
-        width: 100%;
+        width: 100% !important;
     }
 
     .cards {
