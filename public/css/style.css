@@ -152,7 +152,7 @@ button:hover {
     flex-wrap: wrap;
 }
 
-.search-form input[type="text"] {
+.search-input {
 
     width: 500px !important;
 
@@ -166,12 +166,12 @@ button:hover {
 
     font-size: 1rem !important;
 
-    outline: none;
+    background: white !important;
 
-    background: white;
+    outline: none;
 }
 
-.search-form input[type="text"]:focus {
+.search-input:focus {
 
     border-color: #2563eb !important;
 
@@ -425,7 +425,7 @@ button:hover {
         grid-template-columns: 1fr;
     }
 
-    .search-form input[type="text"] {
+    .search-input {
         width: 100% !important;
     }
 

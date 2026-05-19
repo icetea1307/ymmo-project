@@ -71,6 +71,7 @@ $biens = $stmt->fetchAll();
     <form method="GET" class="search-form">
 
         <input
+            class="search-input"
             type="text"
             name="search"
             placeholder="Rechercher une ville ou un bien..."
