@@ -2,9 +2,34 @@
 
 require_once "config/database.php";
 
-$sql = "SELECT * FROM biens ORDER BY created_at DESC";
+/* RECHERCHE */
 
-$stmt = $pdo->query($sql);
+$search = "";
+
+if (isset($_GET["search"])) {
+
+    $search = trim($_GET["search"]);
+
+    $sql = "SELECT * FROM biens
+
+    WHERE
+        titre LIKE :search
+        OR ville LIKE :search
+
+    ORDER BY created_at DESC";
+
+    $stmt = $pdo->prepare($sql);
+
+    $stmt->execute([
+        "search" => "%" . $search . "%"
+    ]);
+
+} else {
+
+    $sql = "SELECT * FROM biens ORDER BY created_at DESC";
+
+    $stmt = $pdo->query($sql);
+}
 
 $biens = $stmt->fetchAll();
 
@@ -30,7 +55,7 @@ $biens = $stmt->fetchAll();
         <ul>
             <li><a href="index.php">Accueil</a></li>
             <li><a href="biens.php">Biens</a></li>
-            <li><a href="login.php">Connexion</a></li>
+            <li><a href="dashboard.php">Dashboard</a></li>
         </ul>
 
     </nav>
@@ -41,41 +66,90 @@ $biens = $stmt->fetchAll();
 
     <h2>Nos biens immobiliers</h2>
 
+    <!-- RECHERCHE -->
+
+    <form method="GET" class="search-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Rechercher une ville ou un bien..."
+            value="<?= htmlspecialchars($search) ?>"
+        >
+
+        <button type="submit">
+            Rechercher
+        </button>
+
+    </form>
+
     <div class="cards">
 
-        <?php foreach($biens as $bien): ?>
+        <?php if(count($biens) > 0): ?>
 
-            <div class="card">
+            <?php foreach($biens as $bien): ?>
 
-                <img src="<?= htmlspecialchars($bien['image']) ?>" alt="Bien">
+                <div class="card">
 
-                <div class="card-content">
+                    <img
+                        src="<?= htmlspecialchars($bien['image']) ?>"
+                        alt="Bien"
+                    >
 
-                    <h3>
-                        <?= htmlspecialchars($bien['titre']) ?>
-                    </h3>
+                    <div class="card-content">
 
-                    <p>
-                        <?= htmlspecialchars($bien['ville']) ?>
-                    </p>
+                        <h3>
+                            <?= htmlspecialchars($bien['titre']) ?>
+                        </h3>
 
-                    <p>
-                        <?= htmlspecialchars($bien['surface']) ?> m²
-                    </p>
+                        <p>
+                            <?= htmlspecialchars($bien['ville']) ?>
+                        </p>
 
-                    <span>
-                        <?= number_format($bien['prix'], 0, ',', ' ') ?> €
-                    </span>
+                        <p>
+                            <?= htmlspecialchars($bien['surface']) ?> m²
+                        </p>
 
-                    <p style="margin-top:15px;">
-                        <?= htmlspecialchars($bien['description']) ?>
-                    </p>
+                        <span>
+                            <?= number_format($bien['prix'], 0, ',', ' ') ?> €
+                        </span>
+
+                        <p style="margin-top:15px;">
+                            <?= htmlspecialchars($bien['description']) ?>
+                        </p>
+
+                        <div class="card-buttons">
+
+                            <a href="edit_bien.php?id=<?= $bien['id'] ?>">
+                                <button class="edit-btn">
+                                    Modifier
+                                </button>
+                            </a>
+
+                            <a
+                                href="delete_bien.php?id=<?= $bien['id'] ?>"
+                                onclick="return confirm('Supprimer ce bien ?')"
+                            >
+                                <button class="delete-btn">
+                                    Supprimer
+                                </button>
+                            </a>
+
+                        </div>
+
+                    </div>
 
                 </div>
 
-            </div>
+            <?php endforeach; ?>
 
-        <?php endforeach; ?>
+        <?php else: ?>
+
+            <p>
+                Aucun bien trouvé.
+            </p>
+
+        <?php endif; ?>
 
     </div>
 
