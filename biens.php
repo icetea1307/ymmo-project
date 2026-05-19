@@ -2,21 +2,16 @@
 
 require_once "config/database.php";
 
-/* RECHERCHE */
-
 $search = "";
 
-if (isset($_GET["search"])) {
+if(isset($_GET["search"])) {
 
     $search = trim($_GET["search"]);
 
     $sql = "SELECT * FROM biens
-
-    WHERE
-        titre LIKE :search
-        OR ville LIKE :search
-
-    ORDER BY created_at DESC";
+            WHERE titre LIKE :search
+            OR ville LIKE :search
+            ORDER BY created_at DESC";
 
     $stmt = $pdo->prepare($sql);
 
@@ -40,7 +35,7 @@ $biens = $stmt->fetchAll();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biens Immobiliers</title>
+    <title>Biens immobiliers</title>
 
     <link rel="stylesheet" href="public/css/style.css">
 </head>
@@ -66,14 +61,14 @@ $biens = $stmt->fetchAll();
 
     <h2>Nos biens immobiliers</h2>
 
-    <!-- RECHERCHE -->
+    <!-- SEARCH -->
 
     <form method="GET" class="search-form">
 
         <input
-            class="search-input"
             type="text"
             name="search"
+            class="search-input"
             placeholder="Rechercher une ville ou un bien..."
             value="<?= htmlspecialchars($search) ?>"
         >
@@ -84,9 +79,9 @@ $biens = $stmt->fetchAll();
 
     </form>
 
-    <div class="cards">
+    <?php if(count($biens) > 0): ?>
 
-        <?php if(count($biens) > 0): ?>
+        <div class="cards">
 
             <?php foreach($biens as $bien): ?>
 
@@ -94,7 +89,7 @@ $biens = $stmt->fetchAll();
 
                     <img
                         src="<?= htmlspecialchars($bien['image']) ?>"
-                        alt="Bien"
+                        alt="Bien immobilier"
                     >
 
                     <div class="card-content">
@@ -104,18 +99,18 @@ $biens = $stmt->fetchAll();
                         </h3>
 
                         <p>
-                            <?= htmlspecialchars($bien['ville']) ?>
+                            📍 <?= htmlspecialchars($bien['ville']) ?>
                         </p>
 
                         <p>
-                            <?= htmlspecialchars($bien['surface']) ?> m²
+                            📐 <?= htmlspecialchars($bien['surface']) ?> m²
                         </p>
 
                         <span>
                             <?= number_format($bien['prix'], 0, ',', ' ') ?> €
                         </span>
 
-                        <p style="margin-top:15px;">
+                        <p class="description">
                             <?= htmlspecialchars($bien['description']) ?>
                         </p>
 
@@ -144,15 +139,21 @@ $biens = $stmt->fetchAll();
 
             <?php endforeach; ?>
 
-        <?php else: ?>
+        </div>
+
+    <?php else: ?>
+
+        <div class="empty-results">
+
+            <h3>Aucun bien trouvé 😢</h3>
 
             <p>
-                Aucun bien trouvé.
+                Essayez une autre recherche.
             </p>
 
-        <?php endif; ?>
+        </div>
 
-    </div>
+    <?php endif; ?>
 
 </section>
 
